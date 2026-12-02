@@ -4,11 +4,14 @@
 
 @custom-variant dark (&:is(.dark *, [data-theme="dark"] *)); /* both .dark and the data-theme convention (admin uses data-theme) */
 
-/* Brand fonts: self-hosted-first, matching brand-visual (the token canon).
-   Primary src is the brand-visual vendored OFL woff2 served from its Pages
-   site; the gstatic latin-subset woff2 stays as a same-declaration fallback
-   so consumers who cannot reach the Pages host are not broken.
-   JetBrains Mono (titles/brand) · Inter (body) · Geist Mono (code). */
+/* Brand font. JetBrains Mono is the ONLY family the brand uses: Brand Book v1
+   specifies it for headlines and body copy alike and names no other face.
+   Inter and Geist Mono were declared here until 2026-09-05 and are removed —
+   they had no documented authority (brand-visual D-005).
+   All three role names still resolve to this one face, so a future typography
+   review can rebind them in one place.
+   NOTE: the gstatic second source below is inherited, not added. brand-visual
+   §03 prefers self-hosting outright; changing delivery is a separate decision. */
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
@@ -16,25 +19,6 @@
   font-display: swap;
   src: url(https://crashappsec.github.io/brand-visual/fonts/jetbrains-mono/JetBrainsMono-Regular.woff2) format("woff2"),
        url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(https://crashappsec.github.io/brand-visual/fonts/inter/InterVariable.woff2) format("woff2"),
-       url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Geist Mono";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(https://crashappsec.github.io/brand-visual/fonts/geist-mono/GeistMono-Variable.woff2) format("woff2"),
-       url(https://fonts.gstatic.com/s/geistmono/v5/or3nQ6H-1_WfwkMZI_qYFrcdmhHkjko.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* shadcn theme bridge — the exact CSS variables shadcn/ui expects, mapped to the brand.
@@ -42,78 +26,82 @@
 :root,
 [data-theme="dark"],
 .dark {
-  --radius: 0.25rem;
-  --background: oklch(0.20 0 0);
-  --foreground: oklch(0.97 0.004 90);
-  --card: oklch(0.30 0.02 274);
-  --card-foreground: oklch(0.97 0.004 90);
-  --popover: oklch(0.33 0.02 274);
-  --popover-foreground: oklch(0.97 0.004 90);
-  --primary: oklch(0.93 0.25 124);
-  --primary-foreground: oklch(0.20 0 0);
-  --secondary: oklch(0.27 0.035 274);
-  --secondary-foreground: oklch(0.97 0.004 90);
-  --muted: oklch(0.27 0.035 274);
-  --muted-foreground: oklch(0.68 0.02 274);
-  --accent: oklch(0.27 0.035 274);
-  --accent-foreground: oklch(0.97 0.004 90);
-  --destructive: oklch(0.635 0.225 23);
-  --destructive-foreground: oklch(0.97 0.004 90);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.93 0.25 124);
-  --chart-1: oklch(0.46 0.18 309);
-  --chart-2: oklch(0.66 0.24 5);
-  --chart-3: oklch(0.76 0.16 70);
-  --chart-4: oklch(0.93 0.25 124);
-  --chart-5: oklch(0.70 0.13 183);
-  --sidebar: oklch(0.20 0 0);
-  --sidebar-foreground: oklch(0.97 0.004 90);
-  --sidebar-primary: oklch(0.93 0.25 124);
-  --sidebar-primary-foreground: oklch(0.20 0 0);
-  --sidebar-accent: oklch(0.27 0.035 274);
-  --sidebar-accent-foreground: oklch(0.97 0.004 90);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.93 0.25 124);
-}
-[data-theme="light"],
-.light {
-  --radius: 0.25rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.205 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.205 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.205 0 0);
-  --primary: oklch(0.46 0.18 309);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.004 75);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.95 0.004 75);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.92 0.006 75);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 24);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.90 0.006 75);
-  --input: oklch(0.90 0.006 75);
-  --ring: oklch(0.46 0.18 309);
-  --chart-1: oklch(0.46 0.18 309);
-  --chart-2: oklch(0.58 0.22 5);
-  --chart-3: oklch(0.70 0.16 70);
-  --chart-4: oklch(0.80 0.21 124);
-  --chart-5: oklch(0.62 0.13 183);
-  --sidebar: oklch(0.985 0.003 75);
-  --sidebar-foreground: oklch(0.205 0 0);
-  --sidebar-primary: oklch(0.46 0.18 309);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.92 0.006 75);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.90 0.006 75);
-  --sidebar-ring: oklch(0.46 0.18 309);
+  /* DARK — the brand default. Ground is Brand Book Black.
+     Every pair below was measured against WCAG 2.2 AA before being written. */
+  --radius: 0.25rem;                    /* --radius-md 4px */
+  --background: #0B1221;                /* Black */
+  --foreground: #E6E2DC;                /* Thunder            14.50 */
+  --card: #232937;                      /* Black ramp 1 — dark elevates with fill */
+  --card-foreground: #E6E2DC;           /*                    11.27 on card */
+  --popover: #232937;
+  --popover-foreground: #E6E2DC;
+  --primary: #B3FF00;                   /* Atomic lime */
+  --primary-foreground: #0B1221;        /*                    15.34 on lime */
+  --secondary: #545963;                 /* quiet fill (D-016) */
+  --secondary-foreground: #FCFCFB;      /*                     6.85 on it */
+  --muted: #232937;
+  --muted-foreground: #B5B7BC;          /*                     9.32 / 7.25 on card */
+  --accent: #3C414D;                    /* hover ground */
+  --accent-foreground: #E6E2DC;
+  --destructive: #F44747;               /* --color-red-800     5.20 */
+  --destructive-foreground: #FCFCFB;    /*                     3.50 on it */
+  --border: #3C414D;                    /* decorative divider — not a control edge */
+  --input: #6D717A;                     /* control edge        3.82, clears SC 1.4.11 */
+  --ring: #B3FF00;                      /* focus              15.34 */
+  --chart-1: #523AA4;                   /* Fandango  — Monitor */
+  --chart-2: #FF2F8E;                   /* Jazzberry — Inspect */
+  --chart-3: #B3FF00;                   /* Lime      — Tag */
+  --chart-4: #E6E2DC;                   /* Thunder   — Track */
+  --chart-5: #858890;                   /* Black ramp 5 */
+  --sidebar: #0B1221;
+  --sidebar-foreground: #E6E2DC;
+  --sidebar-primary: #B3FF00;
+  --sidebar-primary-foreground: #0B1221;
+  --sidebar-accent: #3C414D;
+  --sidebar-accent-foreground: #E6E2DC;
+  --sidebar-border: #3C414D;
+  --sidebar-ring: #B3FF00;
 }
 
-/* Tailwind v4 maps --color-* / fonts / radius from the vars above */
+.light,
+[data-theme="light"] {
+  /* LIGHT — surfaces do NOT fill, they are ruled (brand-visual D-019).
+     Lime is never a foreground here (D-015); it stays legal as a fill (D-018). */
+  --radius: 0.25rem;
+  --background: #FCFCFB;                /* Thunder 10 */
+  --foreground: #0B1221;                /*                    18.22 */
+  --card: #FCFCFB;                      /* same as ground — elevation is the rule below */
+  --card-foreground: #0B1221;
+  --popover: #FCFCFB;
+  --popover-foreground: #0B1221;
+  --primary: #B3FF00;                   /* lime fill, dark label (D-018) */
+  --primary-foreground: #0B1221;        /*                    15.34 on lime */
+  --secondary: #E5E5E5;                 /* quiet fill (D-016) */
+  --secondary-foreground: #1A1A1A;      /*                    13.82 on it */
+  --muted: #F3F2EF;
+  --muted-foreground: #545963;          /*                     6.85 */
+  --accent: #F3F2EF;                    /* hover ground */
+  --accent-foreground: #0B1221;         /*                    16.71 */
+  --destructive: #991B1B;               /* --color-red-deep    8.09 */
+  --destructive-foreground: #FCFCFB;    /*                     8.09 on it */
+  --border: #A1917B;                    /* THE light elevation rule (D-019)  2.99 */
+  --input: #767676;                     /* control edge        4.40, clears SC 1.4.11 */
+  --ring: #5A2173;                      /* focus              10.77 (D-017) */
+  --chart-1: #523AA4;
+  --chart-2: #FF2F8E;
+  --chart-3: #6D717A;                   /* lime cannot be a foreground on light (D-015) */
+  --chart-4: #991B1B;
+  --chart-5: #545963;
+  --sidebar: #FCFCFB;
+  --sidebar-foreground: #0B1221;
+  --sidebar-primary: #523AA4;
+  --sidebar-primary-foreground: #FCFCFB;
+  --sidebar-accent: #F3F2EF;
+  --sidebar-accent-foreground: #0B1221;
+  --sidebar-border: #A1917B;
+  --sidebar-ring: #5A2173;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -150,8 +138,10 @@
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  /* One family, three role names — brand-visual D-005. Role names are kept so a
+     future typography review rebinds in one place. */
+  --font-sans: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-display: "JetBrains Mono", ui-monospace, monospace;
 }
 
